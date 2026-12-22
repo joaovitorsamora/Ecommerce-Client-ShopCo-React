@@ -32,7 +32,7 @@ export const ProductDetailsPage = () => {
     return (
       <DefaultPage>
         <section className="mx-auto max-w-3xl px-4 py-20 text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-clay">Produto não encontrado</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink/50">Produto não encontrado</p>
           <h2 className="mt-3 font-display text-5xl font-bold tracking-tight">Essa peça saiu da vitrine.</h2>
           <p className="mx-auto mt-4 max-w-lg leading-7 text-ink/65">Ela pode ter mudado de endereço ou ainda não carregou no catálogo.</p>
           <Link to="/category/casual" className="mt-7 inline-flex rounded-full bg-ink px-6 py-3 font-semibold text-paper">Voltar para a loja</Link>
@@ -45,14 +45,14 @@ export const ProductDetailsPage = () => {
   const handleAddToCart = () => dispatch(adicionarProduto({ id: product.id, name: product.title, price: product.price, quantity, image: imageURL }));
   return (
     <DefaultPage>
-      <nav aria-label="Caminho da página" className="mx-auto max-w-7xl px-4 pt-6 text-sm text-ink/60 sm:px-6 lg:px-8">
-        <Link to="/" className="hover:text-clay">Início</Link> <span aria-hidden="true">/</span> <Link to={`/category/${product.style || 'casual'}`} className="hover:text-clay">Categoria</Link> <span aria-hidden="true">/</span> <span aria-current="page" className="font-semibold text-ink">{product.title}</span>
+      <nav aria-label="Caminho da página" className="shell pt-6 text-sm text-ink/60">
+        <Link to="/" className="hover:text-ink">Início</Link> <span aria-hidden="true">/</span> <Link to={`/category/${product.style || 'casual'}`} className="hover:text-ink">Categoria</Link> <span aria-hidden="true">/</span> <span aria-current="page" className="font-semibold text-ink">{product.title}</span>
       </nav>
       <ProductDetailCard product={product} imageURL={imageURL} starsReviewImage={starsReviewImage} quantity={quantity} setQuantity={setQuantity} handleAddToCart={handleAddToCart} />
       <CarrouselTestimonial testimonial={testimonials} layout={compact ? 'carrousel' : 'grid'} text="Avaliações de quem comprou" />
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <section className="shell pb-16">
         <div className="mb-8 border-b border-ink/15 pb-5">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-clay">Continue olhando</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink/50">Continue olhando</p>
           <h2 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Você também pode gostar</h2>
         </div>
         {compact ? <CarrouselProduct products={related} layout="carrousel" /> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{related.map(item => <ProductCard key={item.id} product={item} />)}</div>}

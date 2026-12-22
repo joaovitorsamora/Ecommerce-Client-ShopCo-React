@@ -3,28 +3,31 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bone: '#f3efe7',
-        paper: '#fffaf0',
-        ink: '#1c1915',
-        clay: '#c8501f',
-        moss: '#53613f',
-        sand: '#e3d8c5',
+        bone: '#f4f4f4',
+        paper: '#ffffff',
+        ink: '#111111',
+        clay: '#111111',
+        moss: '#53565a',
+        sand: '#e9e9e9',
+        stone2: '#6b6f76',
+        line: '#d9d9d9',
       },
       screens: {
+        tiny: '280px',
         mobile: '320px',
         xs: '480px',
-        xl1024: '1024px',
-        xl1440: '1440px',
+        '3xl': '1920px',
+        '4xl': '2560px',
       },
       fontFamily: {
-        sans: ['Archivo', 'Arial', 'sans-serif'],
-        display: ['Fraunces', 'Georgia', 'serif'],
-        mono: ['IBM Plex Mono', 'monospace'],
-        poppins: ['Archivo', 'Arial', 'sans-serif'],
+        sans: ['Manrope', 'Arial', 'sans-serif'],
+        display: ['"Barlow Condensed"', 'Arial Narrow', 'sans-serif'],
+        mono: ['Manrope', 'Arial', 'sans-serif'],
+        poppins: ['Manrope', 'Arial', 'sans-serif'],
       },
       boxShadow: {
-        editorial: '10px 10px 0 #1c1915',
-        soft: '0 24px 60px rgba(28, 25, 21, 0.14)',
+        editorial: 'none',
+        soft: '0 1px 0 rgba(17, 17, 17, 0.08)',
       },
       keyframes: {
         'slide-up': {

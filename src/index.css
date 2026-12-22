@@ -1,57 +1,80 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
-  --background: 39 33% 93%;
-  --foreground: 36 18% 9%;
-  --card: 42 38% 97%;
-  --card-foreground: 36 18% 9%;
-  --popover: 42 38% 97%;
-  --popover-foreground: 36 18% 9%;
-  --primary: 36 18% 9%;
-  --primary-foreground: 42 38% 97%;
-  --secondary: 35 25% 86%;
-  --secondary-foreground: 36 18% 9%;
-  --muted: 35 25% 88%;
-  --muted-foreground: 32 10% 36%;
-  --accent: 16 72% 43%;
-  --accent-foreground: 42 38% 97%;
+  --background: 0 0% 96%;
+  --foreground: 0 0% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 7%;
+  --primary: 0 0% 7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 91%;
+  --secondary-foreground: 0 0% 7%;
+  --muted: 0 0% 91%;
+  --muted-foreground: 220 5% 42%;
+  --accent: 0 0% 7%;
+  --accent-foreground: 0 0% 100%;
   --destructive: 0 72% 42%;
-  --destructive-foreground: 42 38% 97%;
-  --border: 34 18% 78%;
-  --input: 34 18% 78%;
-  --ring: 16 72% 43%;
-  --radius: 1rem;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 85%;
+  --input: 0 0% 85%;
+  --ring: 0 0% 7%;
+  --radius: 0.25rem;
+  --shell: min(100% - clamp(1.5rem, 6vw, 8rem), 1720px);
 }
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 body {
   margin: 0;
-  background: #f3efe7;
-  color: #1c1915;
-  font-family: Archivo, Arial, sans-serif;
+  background: #ffffff;
+  color: #111111;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 ::selection {
-  background: #c8501f;
-  color: #fff8ec;
+  background: #111111;
+  color: #ffffff;
 }
 :focus-visible {
-  outline: 3px solid #c8501f;
+  outline: 2px solid #111111;
   outline-offset: 3px;
 }
 img {
   max-width: 100%;
 }
+.font-display {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.shell {
+  width: var(--shell);
+  margin-inline: auto;
+}
+.max-w-7xl {
+  max-width: 1720px;
+}
+@media (min-width: 1920px) {
+  .max-w-7xl {
+    max-width: 1840px;
+  }
+}
 .texture-grid {
-  background-image: linear-gradient(rgba(28, 25, 21, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 25, 21, 0.07) 1px, transparent 1px);
-  background-size: 44px 44px;
+  background: #f4f4f4;
 }
 .text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(28, 25, 21, 0.28);
+  color: rgba(17, 17, 17, 0.06);
+}
+@media (max-width: 360px) {
+  body {
+    font-size: 0.875rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

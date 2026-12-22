@@ -15,10 +15,10 @@ export function FilterMenu({ isOpen, setIsOpen, ...props }: FilterMenuProps) {
   const [price, setPrice] = useState<number[]>([100, 800]);
   const toggleSize = (size: string) => setSelectedSizes(prev => prev.includes(size) ? prev.filter(item => item !== size) : [...prev, size]);
   return (
-    <aside id="filtros-categoria" aria-label="Filtros de produtos" className={`fixed inset-x-0 bottom-0 z-50 max-h-[86vh] overflow-y-auto rounded-t-[2rem] border border-ink/15 bg-paper p-6 shadow-soft transition-transform duration-300 md:inset-y-0 md:left-0 md:right-auto md:w-80 md:max-h-none md:rounded-none xl:sticky xl:top-36 xl:z-auto xl:max-h-[calc(100vh-10rem)] xl:w-72 xl:shrink-0 xl:translate-x-0 xl:translate-y-0 xl:rounded-[1.6rem] xl:shadow-none ${isOpen ? 'translate-y-0 md:translate-x-0' : 'translate-y-full md:-translate-x-full'}`} {...props}>
+    <aside id="filtros-categoria" aria-label="Filtros de produtos" className={`fixed inset-x-0 bottom-0 z-50 max-h-[86vh] overflow-y-auto rounded-t-[2rem] border border-ink/15 bg-paper p-6  transition-transform duration-300 md:inset-y-0 md:left-0 md:right-auto md:w-80 md:max-h-none md:rounded-none xl:sticky xl:top-36 xl:z-auto xl:max-h-[calc(100vh-10rem)] xl:w-72 xl:shrink-0 xl:translate-x-0 xl:translate-y-0 xl:rounded xl:shadow-none ${isOpen ? 'translate-y-0 md:translate-x-0' : 'translate-y-full md:-translate-x-full'}`} {...props}>
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-clay">Refinar</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink/50">Refinar</p>
           <h2 className="font-display text-3xl font-bold">Filtros</h2>
         </div>
         <button type="button" onClick={() => setIsOpen(false)} aria-label="Fechar filtros" className="grid size-11 place-items-center rounded-full hover:bg-sand xl:hidden"><X aria-hidden="true" /></button>

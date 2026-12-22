@@ -19,8 +19,8 @@ export const CartSidePanel = () => {
         <>
           <ul className="mt-6 flex-1 space-y-3 overflow-y-auto pr-1">
             {items.map(item => (
-              <li key={item.id} className="flex items-center gap-3 rounded-3xl bg-white/10 p-3">
-                <img src={item.image} alt={item.name} className="size-16 rounded-2xl object-cover" />
+              <li key={item.id} className="flex items-center gap-3 rounded bg-white/10 p-3">
+                <img src={item.image} alt={item.name} className="size-16 rounded object-cover" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{item.name}</p>
                   <p className="text-sm text-paper/60">{item.quantity} x {money.format(item.price)}</p>

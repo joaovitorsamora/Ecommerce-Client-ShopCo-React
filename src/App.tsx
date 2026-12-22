@@ -12,8 +12,8 @@ function App() {
   return (
     <>
       <HeroSection
-        titleText="Roupa com presença, sem esforço."
-        descriptionText="Uma vitrine de moda direta ao ponto: encontre a peça, confira o detalhe, escolha o tamanho e monte o carrinho em poucos toques."
+        titleText="Vista o seu ritmo."
+        descriptionText="Casual, formal, festa e treino em uma vitrine limpa e direta. Encontre a peça, escolha o tamanho e monte o carrinho em poucos toques."
         stats={[
           { text: '4', description: 'categorias para navegar' },
           { text: 'Redux', description: 'carrinho e perfil globais' },
@@ -30,7 +30,7 @@ function App() {
       <ProductSection id="newarrivals" title="Chegaram agora" btnTitle="Ver a categoria casual" buttonOnClick={() => navigate('/category/casual')} products={products} />
       <ProductSection id="onsale" title="Mais procurados" btnTitle="Ver peças formais" buttonOnClick={() => navigate('/category/formal')} products={filteredProducts} />
       <DressStyleSection
-        title="Escolha pelo clima do dia"
+        title="Compre por categoria"
         clothesStyles={[
           { image: './assets/casual.png', alt: 'Homem usando roupa casual', href: '/category/casual', categoria: 'casual', area: 'casual' },
           { image: './assets/formal.png', alt: 'Homem usando roupa formal', href: '/category/formal', categoria: 'formal', area: 'formal' },
@@ -38,7 +38,7 @@ function App() {
           { image: './assets/gym.png', alt: 'Homem usando roupa para academia', href: '/category/gym', categoria: 'gym', area: 'gym' },
         ]}
       />
-      <CarrouselTestimonial testimonial={testimonials} layout="carrousel" text="Quem vestiu, contou" />
+      <CarrouselTestimonial testimonial={testimonials} layout="carrousel" text="Quem veste VESTE" />
     </>
   );
 }
