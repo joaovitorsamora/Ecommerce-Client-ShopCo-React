@@ -3,7 +3,6 @@ import { CarrouselProduct } from '..';
 import { mockProductsFromCarrousel } from '../../../../__mocks__/ProductCardMock';
 import { MemoryRouter } from 'react-router-dom';
 import '@testing-library/jest-dom';
-
 jest.mock('../../ui/carousel', () => ({
   __esModule: true,
   Carousel: ({ children }: any) => <div data-testid="mock-carousel">{children}</div>,
@@ -12,7 +11,6 @@ jest.mock('../../ui/carousel', () => ({
   CarouselNext: () => <div>Next</div>,
   CarouselPrevious: () => <div>Prev</div>,
 }));
-
 describe('Should render CarrouselProduct component', () => {
   it('Should render layout grid with products', () => {
     render(
@@ -20,23 +18,19 @@ describe('Should render CarrouselProduct component', () => {
         <CarrouselProduct layout="grid" products={mockProductsFromCarrousel} />
       </MemoryRouter>
     );
-
     mockProductsFromCarrousel.forEach(product => {
-      expect(screen.getByText(product.title)).toBeInTheDocument;
+      expect(screen.getByText(product.title)).toBeInTheDocument();
     });
   });
-
   it('Should render layout carrousel with products', () => {
     render(
       <MemoryRouter>
         <CarrouselProduct layout="carrousel" products={mockProductsFromCarrousel} />
       </MemoryRouter>
     );
-
     mockProductsFromCarrousel.forEach(product => {
-      expect(screen.getByText(product.title)).toBeInTheDocument;
+      expect(screen.getByText(product.title)).toBeInTheDocument();
     });
-
-    expect(screen.getByTestId('mock-carousel')).toBeInTheDocument;
+    expect(screen.getByTestId('mock-carousel')).toBeInTheDocument();
   });
 });

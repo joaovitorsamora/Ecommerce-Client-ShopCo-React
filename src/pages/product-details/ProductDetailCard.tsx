@@ -1,9 +1,6 @@
-import { Minus, Plus } from 'lucide-react';
-import { TypographyH3 } from '../../components/Typography/TypographyH3';
-import { Button } from '../../components/ui/button';
-import { ProductType } from '../../types/ProductType';
 import { useState } from 'react';
-
+import { Check, Minus, Plus, ShoppingBag } from 'lucide-react';
+import { ProductType } from '../../types/ProductType';
 interface ProductDetailCardProps {
   product: ProductType;
   quantity: number;
@@ -12,91 +9,57 @@ interface ProductDetailCardProps {
   starsReviewImage: string;
   handleAddToCart: () => void;
 }
-
-export const ProductDetailCard = ({
-  product,
-  quantity,
-  setQuantity,
-  handleAddToCart,
-  imageURL,
-  starsReviewImage,
-}: ProductDetailCardProps) => {
-  const [selectedSize, setSelectedSize] = useState<string[]>([]);
-  const toggleSize = (size: string) => {
-    setSelectedSize(prev => (prev.includes(size) ? prev.filter(s => s !== size) : [...prev, size]));
-  };
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const sizes = [['Small', 'P'], ['Medium', 'M'], ['Large', 'G'], ['X-Large', 'GG']];
+export const ProductDetailCard = ({ product, quantity, setQuantity, handleAddToCart, imageURL, starsReviewImage }: ProductDetailCardProps) => {
+  const [selectedSize, setSelectedSize] = useState('Medium');
+  const [added, setAdded] = useState(false);
+  const add = () => { handleAddToCart(); setAdded(true); };
   return (
-    <div className="px-4 lg:px-24 py-9 flex flex-col lg:flex-row gap-10">
-      <div className="px-4 sm:px-8 md:px-16 lg:px-24 py-6">
-        <img
-          src={imageURL}
-          alt={product?.title}
-          className="w-full h-[250px] sm:h-[350px] md:h-[500px] lg:h-[550px] object-cover rounded-lg"
-        />
-      </div>
-
-      <div className="flex-1 flex flex-col gap-6">
-        <TypographyH3>{product?.title}</TypographyH3>
-
-        <div className="flex items-center gap-3">
-          <img src={starsReviewImage} alt="Stars" aria-hidden="true" />
-          <p className="text-gray-600 text-sm">{product?.review}/5</p>
+    <article className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
+      <figure className="relative">
+        <div aria-hidden="true" className="absolute -left-3 -top-3 h-full w-full rounded-[2rem] border border-ink" />
+        <img src={imageURL || product.image} alt={product.title} className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-soft" />
+        {product.discount && <span className="absolute left-5 top-5 rounded-full bg-clay px-4 py-2 font-mono text-sm font-bold text-white">{product.discount}</span>}
+      </figure>
+      <div className="flex flex-col">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-clay">Detalhe da peça</p>
+        <h2 className="mt-3 font-display text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">{product.title}</h2>
+        <div className="mt-5 flex items-center gap-3" role="img" aria-label={`Avaliação: ${product.review} de 5 estrelas`}>
+          <img src={starsReviewImage || product.starsReviewImage} alt="" aria-hidden="true" className="h-5 w-auto" />
+          <span className="font-mono text-sm text-ink/60">{product.review}/5</span>
         </div>
-
-        <div className="flex items-center gap-2">
-          <p className="text-2xl font-bold text-black">${product?.price}</p>
-          {product?.oldPrice && (
-            <p className="text-2xl font-bold text-gray-400 line-through">${product?.oldPrice}</p>
-          )}
-          {product?.discount && (
-            <span className="text-xs bg-red-100 text-red-500 rounded-full px-3 py-1">
-              {product?.discount}
-            </span>
-          )}
+        <div className="mt-6 flex flex-wrap items-baseline gap-3">
+          <p className="text-4xl font-extrabold">{money.format(product.price)}</p>
+          {product.oldPrice && <p className="text-xl font-semibold text-ink/40 line-through">{money.format(product.oldPrice)}</p>}
         </div>
-
-        <p className="text-sm text-gray-600">
-          This graphic t-shirt which is perfect for any occasion. Crafted from a soft and breathable
-          fabric, it offers superior comfort and style.
-        </p>
-        <section>
-          <TypographyH3 className="text-sm text-black font-bold mb-4" text="Choose Size" />
-          <div className="flex gap-2 flex-wrap">
-            {['Small', 'Medium', 'Large', 'X-Large'].map(size => (
-              <button
-                key={size}
-                className={`px-5 py-2 rounded-full text-sm ${selectedSize.includes(size) ? 'bg-black text-white' : 'bg-gray-200 text-black'}`}
-                onClick={() => toggleSize(size)}
-              >
-                {size}
-              </button>
+        <p className="mt-6 max-w-xl leading-7 text-ink/70">Peça pensada para acompanhar o dia inteiro: tecido macio, caimento limpo e presença suficiente para sair do básico sem virar fantasia.</p>
+        <fieldset className="mt-9">
+          <legend className="font-bold">Escolha o tamanho</legend>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {sizes.map(([value, label]) => (
+              <button key={value} type="button" onClick={() => setSelectedSize(value)} aria-pressed={selectedSize === value} className={`min-h-12 rounded-full px-6 py-3 font-semibold transition ${selectedSize === value ? 'bg-ink text-paper' : 'bg-sand text-ink hover:bg-ink hover:text-paper'}`}>{label}</button>
             ))}
           </div>
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <div className="flex items-center justify-around bg-gray-200 rounded-full px-6 py-2 lg:w-5/6 md:w-1/2 sm:w-1/12 gap-3 max-w-[400px]">
-            <Button onClick={() => setQuantity(prev => Math.max(prev - 1, 1))} className="p-2">
-              <Minus />
-            </Button>
-            <input
-              type="text"
-              className="w-12 text-center border rounded bg-gray-200 outline-none"
-              value={quantity}
-              readOnly
-            />
-            <Button onClick={() => setQuantity(prev => prev + 1)} className="p-2">
-              <Plus />
-            </Button>
+        </fieldset>
+        <div className="mt-8 grid gap-3 sm:grid-cols-[auto_1fr]">
+          <div className="flex items-center justify-between rounded-full border border-ink/20 bg-paper px-2 py-2" aria-label="Quantidade">
+            <button type="button" onClick={() => setQuantity(prev => Math.max(prev - 1, 1))} aria-label="Diminuir quantidade" className="grid size-11 place-items-center rounded-full hover:bg-sand"><Minus aria-hidden="true" /></button>
+            <label className="sr-only" htmlFor="quantidade-produto">Quantidade</label>
+            <input id="quantidade-produto" type="text" inputMode="numeric" value={quantity} readOnly className="w-12 bg-transparent text-center font-bold outline-none" />
+            <button type="button" onClick={() => setQuantity(prev => prev + 1)} aria-label="Aumentar quantidade" className="grid size-11 place-items-center rounded-full hover:bg-sand"><Plus aria-hidden="true" /></button>
           </div>
-          <Button
-            className="bg-black text-white px-6 py-5 rounded-full font-semibold max-w-[400px]"
-            onClick={handleAddToCart}
-          >
-            Add to Cart
-          </Button>
-        </section>
+          <button type="button" onClick={add} className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-clay px-7 py-3 font-bold text-white transition hover:bg-ink">
+            <ShoppingBag aria-hidden="true" className="size-5" /> Adicionar ao carrinho
+          </button>
+        </div>
+        {added && <p role="status" className="mt-4 flex items-center gap-2 rounded-2xl bg-[#e7ead9] px-4 py-3 font-semibold text-moss"><Check aria-hidden="true" /> Peça adicionada no tamanho {sizes.find(([value]) => value === selectedSize)?.[1]}.</p>}
+        <dl className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-3xl border border-ink/10 bg-ink/10 text-center">
+          <div className="bg-paper p-4"><dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/55">Troca</dt><dd className="mt-1 font-bold">Simples</dd></div>
+          <div className="bg-paper p-4"><dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/55">Carrinho</dt><dd className="mt-1 font-bold">Redux</dd></div>
+          <div className="bg-paper p-4"><dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink/55">Compra</dt><dd className="mt-1 font-bold">Demo</dd></div>
+        </dl>
       </div>
-    </div>
+    </article>
   );
 };

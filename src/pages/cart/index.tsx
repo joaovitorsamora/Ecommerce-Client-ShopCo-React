@@ -1,108 +1,73 @@
+import { FormEvent, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { ArrowLeft, LockKeyhole, ShoppingBag, Trash2 } from 'lucide-react';
 import { DefaultPage } from '../../components/DefaultPage';
-import { TypographyH2 } from '../../components/Typography/TypographyH2';
 import { removerProduto } from '../../features/counter/counterSlice';
 import { RootState } from '../../app/store';
-import { TypographyH3 } from '../../components/Typography/TypographyH3';
-import { Button } from '../../components/ui/button';
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 export const CartPage = () => {
   const { items, total } = useSelector((state: RootState) => state.counter);
   const dispatch = useDispatch();
-
-  let deliveryFee;
-  let discount = 0;
-  let cartTotal = 0;
-
-  if (items.length === 0) {
-    deliveryFee = 0;
-  } else {
-    deliveryFee = 5;
-    discount = total * 0.2;
-    cartTotal = total - discount + deliveryFee;
-  }
-
+  const [message, setMessage] = useState('');
+  const deliveryFee = items.length ? 5 : 0;
+  const discount = total * 0.2;
+  const cartTotal = items.length ? total - discount + deliveryFee : 0;
+  const applyPromo = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setMessage('O desconto demonstrativo de 20% já está aplicado no resumo.'); };
   return (
-    <DefaultPage className="min-h-screen">
-      <TypographyH2
-        text="YOUR CART"
-        className="font-extrabold font-poppins 2xl:ml-24 text-4xl 2xl:mb-6 mobile:ml-4 mobile:mb-5"
-      />
-      <section className="2xl:flex 2xl:flex-row md:flex-row gap-5 mobile:flex mobile:flex-col mobile:justify-center mobile:items-center">
-        <main className="2xl:w-[715px] 2xl:ml-24 2xl:mb-20 2xl:h-[508px] mobile:w-[288px] mobile:h-[389px] mobile:mx-4">
-          {items.length === 0 ? (
-            <p className="text-gray-400 mt-10 text-center">🛒 Carrinho vazio</p>
-          ) : (
-            <>
-              <ul className="flex-1 overflow-y-auto space-y-4 mb-4">
+    <DefaultPage>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <Link to="/category/casual" className="inline-flex items-center gap-2 font-semibold text-ink/65 hover:text-clay"><ArrowLeft aria-hidden="true" className="size-5" /> Continuar comprando</Link>
+        <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-6">
+          <h2 className="font-display text-6xl font-bold leading-none tracking-tight sm:text-8xl">Seu carrinho</h2>
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink/60">{items.reduce((sum, item) => sum + item.quantity, 0)} item(ns)</p>
+        </div>
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <section aria-label="Itens do carrinho">
+            {items.length === 0 ? (
+              <div className="rounded-[2rem] border border-dashed border-ink/25 bg-paper p-10 text-center">
+                <ShoppingBag aria-hidden="true" className="mx-auto size-12 text-clay" />
+                <h3 className="mt-5 font-display text-4xl font-bold">Carrinho vazio, por enquanto.</h3>
+                <p className="mx-auto mt-3 max-w-md leading-7 text-ink/65">Escolha uma peça na vitrine e ela aparece aqui com preço, desconto e frete demonstrativo.</p>
+                <Link to="/category/casual" className="mt-7 inline-flex rounded-full bg-ink px-6 py-3 font-semibold text-paper">Ver peças casuais</Link>
+              </div>
+            ) : (
+              <ul className="grid gap-4">
                 {items.map(item => (
-                  <li
-                    key={item.id}
-                    className="flex justify-between items-center rounded-lg shadow-md"
-                  >
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-[99px] h-[99px] object-cover rounded"
-                      />
-                      <div className="flex flex-col">
-                        <span className="font-semibold">{item.name}</span>
-                        <span className="text-gray-400 text-sm">
-                          {item.quantity}x R$ {item.price.toFixed(2)}
-                        </span>
-                      </div>
+                  <li key={item.id} className="flex gap-4 rounded-[1.6rem] border border-ink/10 bg-paper p-4 sm:items-center">
+                    <img src={item.image} alt={item.name} className="size-24 shrink-0 rounded-3xl object-cover sm:size-28" />
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold leading-snug">{item.name}</h3>
+                      <p className="mt-2 text-sm text-ink/60">{item.quantity} x {money.format(item.price)}</p>
+                      <p className="mt-3 text-lg font-extrabold">{money.format(item.price * item.quantity)}</p>
                     </div>
-                    <Button
-                      onClick={() => dispatch(removerProduto(item.id))}
-                      className="text-red-500 hover:text-red-400 transition"
-                    >
-                      ❌
-                    </Button>
+                    <button type="button" onClick={() => dispatch(removerProduto(item.id))} aria-label={`Remover ${item.name} do carrinho`} className="grid size-11 shrink-0 place-items-center rounded-full text-clay hover:bg-[#f7ddd2]"><Trash2 aria-hidden="true" className="size-5" /></button>
                   </li>
                 ))}
               </ul>
-            </>
-          )}
-        </main>
-        <aside className="2xl:w-[505px] 2xl:h-[458px] mobile:w-[317px] mobile:h-[390px] mobile:mb-12">
-          <div className="mx-6 mt-5 mb-8 2xl:w-[457px] 2xl:h-[401px] mobile:w-[271px] mobile:h-[334px]">
-            <TypographyH3 text="Order Summary" className="font-poppins font-bold text-2xl" />
-            <div className="my-6 flex flex-col gap-5" role="list">
-              <div className="flex justify-between" role="listitem">
-                <span className="text-zinc-500 font-poppins font-bold">Subtotal</span>
-                <span className="text-gray-950 font-poppins font-bold">R$ {total.toFixed(2)}</span>
+            )}
+          </section>
+          <aside aria-labelledby="resumo-pedido" className="h-fit rounded-[2rem] bg-ink p-6 text-paper shadow-soft lg:sticky lg:top-36">
+            <h3 id="resumo-pedido" className="font-display text-4xl font-bold">Resumo</h3>
+            <dl className="mt-7 grid gap-4">
+              <div className="flex justify-between gap-4"><dt className="text-paper/65">Subtotal</dt><dd className="font-bold">{money.format(total)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-paper/65">Desconto demonstrativo</dt><dd className="font-bold text-[#ffb59d]">-{money.format(discount)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-paper/65">Frete demonstrativo</dt><dd className="font-bold">{money.format(deliveryFee)}</dd></div>
+              <div className="flex justify-between gap-4 border-t border-white/15 pt-5 text-xl"><dt>Total</dt><dd className="font-extrabold">{money.format(cartTotal)}</dd></div>
+            </dl>
+            <form onSubmit={applyPromo} className="mt-7">
+              <label htmlFor="cupom" className="font-semibold">Cupom</label>
+              <div className="mt-2 flex gap-2">
+                <input id="cupom" name="cupom" placeholder="Digite o cupom" className="min-w-0 flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-3 text-paper placeholder:text-paper/45" />
+                <button type="submit" className="rounded-full bg-paper px-5 py-3 font-bold text-ink">Aplicar</button>
               </div>
-              <div className="flex justify-between" role="listitem">
-                <span className="text-zinc-500 font-poppins font-bold">Discount (-20%)</span>
-                <span className="text-gray-950 font-poppins font-bold">
-                  R$ {discount?.toFixed(2)}
-                </span>
-              </div>
-              <div className="flex justify-between" role="listitem">
-                <span className="text-zinc-500 font-poppins font-bold">Delivery Fee</span>
-                <span className="text-gray-950 font-poppins font-bold">
-                  R$ {deliveryFee.toFixed(2)}
-                </span>
-              </div>
-              <div className="flex justify-between mt-10" role="listitem">
-                <span className="text-zinc-500 font-poppins font-bold">Total</span>
-                <span className="text-gray-950 font-poppins font-bold">
-                  R$ {cartTotal?.toFixed(2)}
-                </span>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <input
-                placeholder="Add promo code"
-                className="w-[326px] h-12 rounded-[62px] pl-5 outline-none border-gray-950 border"
-              />
-              <button className="w-[119px] h-12 bg-black text-white rounded-[62px]">Apply</button>
-            </div>
-            <Button className="2xl:w-[457px] h-16 mobile:w-[268px] mobile:h-14 mt-6 rounded-[62px] bg-black text-white">
-              Go to Checkout
-            </Button>
-          </div>
-        </aside>
+            </form>
+            <button type="button" disabled={!items.length} onClick={() => setMessage('Checkout demonstrativo: nenhum pagamento real é processado nesta versão.')} className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-clay px-6 py-3 font-bold text-white transition hover:bg-paper hover:text-ink disabled:cursor-not-allowed disabled:opacity-45">
+              <LockKeyhole aria-hidden="true" className="size-5" /> Ir para o checkout
+            </button>
+            {message && <p role="status" className="mt-4 rounded-2xl bg-white/10 px-4 py-3 text-sm leading-6">{message}</p>}
+          </aside>
+        </div>
       </section>
     </DefaultPage>
   );

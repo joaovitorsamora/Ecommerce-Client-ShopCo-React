@@ -1,39 +1,34 @@
-import { HeroStatsItem } from "../HeroStatsItem";
-import { HeroBrands } from "../HeroBrands"; 
-import { TypographyH2 } from "../Typography/TypographyH2";
-import { TypographyP } from "../Typography/TypographyP";
-import { Button } from "../ui/button";
-
-interface HeroSectionProps { 
-    titleText: string;
-    descriptionText: string;
-    stats?: Array<{ text?: string; description?: string, fullWidth?: boolean, isDivider?: boolean}> | undefined;
-    brands?: Array<{ logo: string; alt: string }>;
+import { ArrowDownRight } from 'lucide-react';
+import { HeroStatsItem } from '../HeroStatsItem';
+import { HeroBrands } from '../HeroBrands';
+interface HeroSectionProps {
+  titleText: string;
+  descriptionText: string;
+  stats?: Array<{ text?: string; description?: string; fullWidth?: boolean; isDivider?: boolean }>;
+  brands?: Array<{ logo: string; alt: string }>;
 }
-
-
-const banner_hero = '/assets/banner-hero.png';
-
-export const HeroSection: React.FC<HeroSectionProps> = ({ titleText, descriptionText, stats, brands }) => { 
-    return (
-        <div className="w-full">
-            <section className="w-full h-full md:block md:bg-[url('../public/assets/banner-hero-bg.png')] bg-no-repeat 2xl:bg-cover 2xl:bg-center bg-[#f2f0f1] lg:bg-[118%] lg:[background-size:80vw] lg:[background-position-x:110%] lg:[background-position-y:69%] 2xl:[height:auto] md:[background-position-x:118%] md:[background-position-y:86%] md:[background-size:80vw]">
-            <div className="flex flex-col justify-center items-center py-5 px-4 gap-5 w-full md:items-start md:pt-[103px] md:pr-0 md:pb-0 md:pl-[100px]">
-                <TypographyH2 text={titleText} className="text-4xl font-bold w-full md:text-4xl md:w-[384px]"/> 
-                <TypographyP text={descriptionText} className="text-sm font-normal w-full md:w-[545px]"/>    
-            </div>
-                
-            <div className="flex justify-center items-center md:justify-start md:w-full md:max-w-[577px] md:pt-0 md:pr-0 md:pb-[48px] md:pl-[100px]">
-                <Button variant='default' className="bg-black py-4 px-14 rounded-full border-none my-6 mx-4 md:mt-[32px] md:mr-0 md:mb-0 md:ml-0">
-                    <TypographyP text="Shop Now" className="text-white font-medium text-base"/>
-                </Button>
-            </div>
-            <HeroStatsItem statsItem={stats} />
-            <div className="flex justify-center w-full">
-                <img className="w-full block md:hidden" src={banner_hero} alt="Mulher usando roupa casual" />
-            </div>
-            <HeroBrands brands={brands}/>
-            </section>
-        </div>    
-    )
-}    
+export const HeroSection: React.FC<HeroSectionProps> = ({ titleText, descriptionText, stats, brands }) => (
+  <section className="texture-grid relative overflow-hidden">
+    <p aria-hidden="true" className="text-outline pointer-events-none absolute -right-4 top-4 select-none font-display text-[clamp(6rem,22vw,19rem)] font-bold italic leading-none">veste</p>
+    <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-20 lg:pt-16">
+      <div>
+        <p className="mb-5 inline-flex rounded-full border border-ink/20 bg-paper px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">Nova coleção demonstrativa</p>
+        <h2 className="max-w-3xl font-display text-[clamp(3.4rem,13vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.055em]">{titleText}</h2>
+        <p className="mt-6 max-w-xl text-base leading-7 text-ink/70 sm:text-lg">{descriptionText}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#newarrivals" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-paper transition hover:bg-clay">
+            Ver novidades <ArrowDownRight aria-hidden="true" className="size-5" />
+          </a>
+          <a href="/category/casual" className="inline-flex min-h-12 items-center rounded-full border border-ink/25 bg-paper/80 px-6 py-3 font-semibold transition hover:border-ink">Explorar categorias</a>
+        </div>
+        <div className="mt-10 max-w-2xl"><HeroStatsItem statsItem={stats} /></div>
+      </div>
+      <figure className="relative mx-auto w-full max-w-xl lg:justify-self-end">
+        <div aria-hidden="true" className="absolute -left-3 -top-3 h-full w-full rounded-[2rem] border border-ink" />
+        <img src="/assets/banner-hero.png" alt="Pessoa usando roupa casual da coleção VESTE" className="relative aspect-[4/5] w-full rounded-[2rem] object-cover shadow-soft" />
+        <figcaption className="absolute bottom-5 left-5 rounded-full bg-paper px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.15em]">Casual com acabamento</figcaption>
+      </figure>
+    </div>
+    <HeroBrands brands={brands} />
+  </section>
+);

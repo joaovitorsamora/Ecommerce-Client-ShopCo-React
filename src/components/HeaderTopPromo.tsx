@@ -1,16 +1,12 @@
 import { TypographyP } from './Typography/TypographyP';
-
-interface HeaderTopPromoProps {
-  textPromo: string;
-  textSignUp: string;
-}
-export const HeaderTopPromo: React.FC<HeaderTopPromoProps> = ({ textPromo, textSignUp }) => {
-  return (
-    <aside className="bg-black w-full py-2.5 px-5 flex flex-row justify-center items-center gap-2.5 text-white text-xs font-medium">
-      <TypographyP text={textPromo} />
-      <button className="text-white underline">
-        <TypographyP text={textSignUp} />
+interface HeaderTopPromoProps { textPromo: string; textSignUp: string; onSignUp?: () => void; }
+export const HeaderTopPromo: React.FC<HeaderTopPromoProps> = ({ textPromo, textSignUp, onSignUp }) => (
+  <aside className="bg-ink px-4 py-2 text-center text-paper">
+    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <TypographyP text={textPromo} className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] leading-5" />
+      <button type="button" onClick={onSignUp} className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ffb59d] underline underline-offset-4">
+        {textSignUp}
       </button>
-    </aside>
-  );
-};
+    </div>
+  </aside>
+);

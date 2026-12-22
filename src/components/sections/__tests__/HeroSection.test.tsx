@@ -1,9 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { HeroStatsItem } from '../../HeroStatsItem';
-import { HeroBrands } from '../../HeroBrands';
 import { HeroSection } from '../HeroSection';
 import { brands, stats } from '../../../../__mocks__/HeroSectionMock';
-
 const mockHeroStatsItem = jest.fn();
 jest.mock('../../HeroStatsItem', () => ({
   HeroStatsItem: (props: any) => {
@@ -11,7 +8,6 @@ jest.mock('../../HeroStatsItem', () => ({
     return;
   },
 }));
-
 const mockHeroBrands = jest.fn();
 jest.mock('../../HeroBrands', () => ({
   HeroBrands: (props: any) => {
@@ -19,7 +15,6 @@ jest.mock('../../HeroBrands', () => ({
     return;
   },
 }));
-
 describe('HeroSection', () => {
   it('render props of title and description', () => {
     render(
@@ -30,13 +25,13 @@ describe('HeroSection', () => {
         brands={brands}
       />
     );
-    expect(screen.getByText('FIND CLOTHES THAT MATCHES YOUR STYLE')).toBeInTheDocument;
+    expect(screen.getByText('FIND CLOTHES THAT MATCHES YOUR STYLE')).toBeInTheDocument();
     expect(
       screen.getByText(
         'Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.'
       )
-    ).toBeInTheDocument;
-    expect(screen.getByText('Shop Now')).toBeInTheDocument;
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Ver novidades/i)).toBeInTheDocument();
     expect(mockHeroStatsItem).toHaveBeenCalledWith({ statsItem: stats });
     expect(mockHeroBrands).toHaveBeenCalledWith({ brands });
   });

@@ -1,158 +1,57 @@
-import { Slider } from '../components/ui/slider';
-
 import { useState } from 'react';
-
-interface FilterMenuProps extends React.HTMLAttributes<HTMLElement> {
-  isOpen: boolean;
-  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-type TypePrice = number[];
-
-const colors = ['green', 'red', 'yellow', 'orange', 'cyan', 'purple', 'pink', 'white', 'black'];
-
+import { Check, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Slider } from '../components/ui/slider';
+interface FilterMenuProps extends React.HTMLAttributes<HTMLElement> { isOpen: boolean; setIsOpen: React.Dispatch<React.SetStateAction<boolean>>; }
+const colors = [
+  ['Verde', '#4d7c0f'], ['Vermelho', '#b91c1c'], ['Amarelo', '#eab308'], ['Laranja', '#ea580c'], ['Azul', '#2563eb'], ['Roxo', '#7e22ce'], ['Rosa', '#db2777'], ['Branco', '#ffffff'], ['Preto', '#171717'],
+];
 const sizes = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
-
-const dressStyles = ['Casual', 'Formal', 'Party', 'Gym'];
-
-const categories = ['T-shirts', 'Shorts', 'Shirts', 'Hoodie', 'Jeans'];
-
+const styles = [['Casual', 'casual'], ['Formal', 'formal'], ['Festa', 'party'], ['Treino', 'gym']];
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 export function FilterMenu({ isOpen, setIsOpen, ...props }: FilterMenuProps) {
-  const [selectedColor, setSelectedColor] = useState('cyan');
-
+  const [selectedColor, setSelectedColor] = useState('Azul');
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
-
-  const [minPrice] = useState(100);
-
-  const [maxPrice] = useState(800);
-
-  const [newPrice, setNewPrice] = useState<TypePrice>([minPrice, maxPrice]);
-
-  const toggleSize = (size: string) => {
-    setSelectedSizes(prev =>
-      prev.includes(size) ? prev.filter(s => s !== size) : [...prev, size]
-    );
-  };
-  const formatedPrice = (price: number) => `$ ${price.toFixed(2).replace('.', ',')}`;
-
+  const [price, setPrice] = useState<number[]>([100, 800]);
+  const toggleSize = (size: string) => setSelectedSizes(prev => prev.includes(size) ? prev.filter(item => item !== size) : [...prev, size]);
   return (
-    <div
-      className={`
-          fixed bg-white shadow-xl z-50 border border-gray-200
-          transition-transform duration-500 ease-out
-          rounded-t-2xl xl:rounded-none
-          bottom-0 left-0
-          w-full h-[80vh]
-          md:top-0 md:bottom-auto md:w-80 md:h-full md:rounded-none
-          xl:static xl:block xl:w-[295px] xl:h-auto xl:translate-x-0 xl:translate-y-0 xl:z-auto xl:shadow-none xl:border-none
-          ${
-            isOpen
-              ? 'translate-y-0 md:translate-x-0'
-              : 'translate-y-full md:-translate-x-full xl:translate-x-0'
-          }
-        `}
-      {...props}
-    >
-      <div className="flex justify-between px-5 pb-5">
-        <p className="text-lg font-bold font-poppins text-black">Filter</p>
-
-        <button className="text-black text-xl 2xl:hidden" onClick={() => setIsOpen(false)}>
-          X
-        </button>
+    <aside id="filtros-categoria" aria-label="Filtros de produtos" className={`fixed inset-x-0 bottom-0 z-50 max-h-[86vh] overflow-y-auto rounded-t-[2rem] border border-ink/15 bg-paper p-6 shadow-soft transition-transform duration-300 md:inset-y-0 md:left-0 md:right-auto md:w-80 md:max-h-none md:rounded-none xl:sticky xl:top-36 xl:z-auto xl:max-h-[calc(100vh-10rem)] xl:w-72 xl:shrink-0 xl:translate-x-0 xl:translate-y-0 xl:rounded-[1.6rem] xl:shadow-none ${isOpen ? 'translate-y-0 md:translate-x-0' : 'translate-y-full md:-translate-x-full'}`} {...props}>
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <div>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-clay">Refinar</p>
+          <h2 className="font-display text-3xl font-bold">Filtros</h2>
+        </div>
+        <button type="button" onClick={() => setIsOpen(false)} aria-label="Fechar filtros" className="grid size-11 place-items-center rounded-full hover:bg-sand xl:hidden"><X aria-hidden="true" /></button>
       </div>
-
-      <section className="px-4">
-        <div className="flex flex-col gap-3 mb-6">
-          {categories.map(cat => (
-            <a key={cat} className="text-sm font-medium font-poppins text-black" href="#">
-              {cat}
-            </a>
-          ))}
-        </div>
-
-        <label className="block text-lg font-bold font-poppins text-black mb-3">Price</label>
-
-        <div className="py-6">
-          <Slider
-            defaultValue={[minPrice, maxPrice]}
-            min={minPrice}
-            max={maxPrice}
-            value={newPrice}
-            onValueChange={setNewPrice}
-            step={5}
-            className="bg-black"
-          />
-
-          <div className="flex gap-12 w-80 mt-8">
-            <span>{formatedPrice(newPrice[0])}</span>
-
-            <span>{formatedPrice(newPrice[1])}</span>
-          </div>
-        </div>
-
-        <label className="block text-lg font-bold font-poppins text-black mb-3">Colors</label>
-
-        <div className="flex flex-wrap gap-2 mb-8 justify-start">
-          {colors.map(color => (
-            <div
-              key={color}
-              className={`w-10 h-10 rounded-full border-2 ${selectedColor === color ? 'border-black' : 'border-gray-300'} relative cursor-pointer`}
-              style={{ backgroundColor: color }}
-              onClick={() => setSelectedColor(color)}
-            >
-              {selectedColor === color && (
-                <span className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-black">
-                  ✔
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <label className="block text-lg font-bold font-poppins text-black mb-3">Size</label>
-
-        <div className="flex flex-wrap gap-2 mb-8">
-          {sizes.map(size => (
-            <div
-              key={size}
-              className={`px-4 py-2 rounded-full text-xs cursor-pointer ${selectedSizes.includes(size) ? 'bg-black text-white' : 'bg-gray-200 text-black'}`}
-              onClick={() => toggleSize(size)}
-            >
-              {size}
-            </div>
-          ))}
-        </div>
-
-        <label className="block text-lg font-bold font-poppins text-black mb-3">Dress Style</label>
-
-        <div className="flex flex-col gap-2 mb-6">
-          {dressStyles.map(style => (
-            <a key={style} className="text-sm font-medium font-poppins text-black" href="#">
-              {style}
-            </a>
-          ))}
-        </div>
-
-        <button className="w-full max-w-xs mx-auto block bg-black font-poppins text-white py-4 px-12 rounded-full font-medium text-sm">
-          Apply
-        </button>
+      <section aria-labelledby="filtro-estilo">
+        <h3 id="filtro-estilo" className="font-bold">Estilo</h3>
+        <ul className="mt-3 grid gap-2">
+          {styles.map(([label, slug]) => <li key={slug}><Link to={`/category/${slug}`} onClick={() => setIsOpen(false)} className="block rounded-full border border-ink/10 px-4 py-2.5 font-medium hover:border-ink hover:bg-sand">{label}</Link></li>)}
+        </ul>
       </section>
-
-      {/* {!isOpen && (
-
-        <button
-
-          className="fixed bottom-4 right-4 bg-black text-white px-4 py-2 rounded-full z-50"
-
-          onClick={() => setIsOpen(true)}
-
-        >
-
-          Open Filter
-
-        </button>
-
-      )} */}
-    </div>
+      <section aria-labelledby="filtro-preco" className="mt-8">
+        <h3 id="filtro-preco" className="font-bold">Faixa de preço</h3>
+        <div className="px-2 py-6"><Slider aria-label="Faixa de preço" min={100} max={800} value={price} onValueChange={setPrice} step={5} /></div>
+        <p className="flex justify-between font-mono text-sm"><span>{money.format(price[0])}</span><span>{money.format(price[1])}</span></p>
+      </section>
+      <section aria-labelledby="filtro-cor" className="mt-8">
+        <h3 id="filtro-cor" className="font-bold">Cor</h3>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {colors.map(([label, value]) => (
+            <button key={label} type="button" onClick={() => setSelectedColor(label)} aria-label={`Filtrar pela cor ${label}`} aria-pressed={selectedColor === label} className={`grid size-11 place-items-center rounded-full border-2 ${selectedColor === label ? 'border-ink' : 'border-ink/15'}`} style={{ backgroundColor: value }}>
+              {selectedColor === label && <Check aria-hidden="true" className={label === 'Branco' || label === 'Amarelo' ? 'text-ink' : 'text-white'} />}
+            </button>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="filtro-tamanho" className="mt-8">
+        <h3 id="filtro-tamanho" className="font-bold">Tamanho</h3>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {sizes.map(size => <button key={size} type="button" onClick={() => toggleSize(size)} aria-pressed={selectedSizes.includes(size)} className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold ${selectedSizes.includes(size) ? 'bg-ink text-paper' : 'bg-sand text-ink hover:bg-ink hover:text-paper'}`}>{size}</button>)}
+        </div>
+      </section>
+      <button type="button" onClick={() => setIsOpen(false)} className="mt-9 min-h-12 w-full rounded-full bg-clay px-6 py-3 font-semibold text-white transition hover:bg-ink">Aplicar filtros</button>
+      <p className="mt-3 text-center text-xs leading-5 text-ink/55">Preço, cor e tamanho ficam registrados nesta tela. A categoria muda a lista na hora.</p>
+    </aside>
   );
 }

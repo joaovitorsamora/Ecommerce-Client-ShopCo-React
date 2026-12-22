@@ -1,54 +1,33 @@
-import { Mail } from 'lucide-react';
-import { TypographyH2 } from './Typography/TypographyH2';
-import { Button } from './ui/button';
-import React from 'react';
-
+import { FormEvent, useState } from 'react';
+import { ArrowRight, CheckCircle2, Mail } from 'lucide-react';
 export const NewsLetterSection = () => {
+  const [sent, setSent] = useState(false);
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setSent(true); };
   return (
-    <section
-      className="bg-black rounded-2xl 
-  mobile:mx-4 mobile:my-8 mobile:px-4 mobile:py-8
-  xs:px-8 sm:px-10 md:px-12 lg:px-16 
-  xl:mx-16 2xl:mx-[100px] 2xl:my-[50px] 2xl:px-[64px] 2xl:py-[36px]"
-    >
-      <div
-        className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between 
-        2xl:flex-row 2xl:gap-[212px]"
-      >
-        <TypographyH2
-          className="text-white font-bold 
-            mobile:text-[1.5rem] xs:text-[1.75rem] sm:text-[2rem] 
-            lg:text-[2.25rem] xl:text-[2.5rem] 
-            md:w-1/2 2xl:w-[60%]"
-          text="STAY UPTO DATE ABOUT OUR LATEST OFFERS"
-        />
-
-        <form
-          onSubmit={(e: React.FormEvent<HTMLFormElement>) => e.preventDefault()}
-          className="flex flex-col gap-3 md:w-1/2 2xl:w-[40%]"
-        >
-          <label className="sr-only" htmlFor="email">
-            Subscribe to our newsletter
-          </label>
-          <div className="relative">
-            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
-            <input
-              className="w-full rounded-full py-3 pl-12 pr-4 text-sm 
-                    bg-white placeholder-gray-500"
-              type="email"
-              id="email"
-              placeholder="Enter your email address"
-            />
+    <section className="mx-auto max-w-7xl px-4 pb-14 pt-4 sm:px-6 lg:px-8">
+      <div className="relative overflow-hidden rounded-[2rem] bg-clay p-6 text-white sm:p-10 lg:p-12">
+        <p aria-hidden="true" className="absolute -right-3 -top-8 select-none font-display text-[9rem] font-bold italic leading-none text-white/15">oi</p>
+        <div className="relative grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75">Lista VESTE</p>
+            <h2 className="mt-3 font-display text-4xl font-bold leading-none tracking-tight sm:text-6xl">Novidade boa, sem encher sua caixa.</h2>
+            <p className="mt-4 max-w-lg leading-7 text-white/80">Cadastro demonstrativo deste portfólio. Nenhum e-mail é enviado para servidor nesta versão.</p>
           </div>
-
-          <Button
-            type="submit"
-            variant="default"
-            className="bg-white text-black rounded-full py-3 px-6 text-sm font-medium hover:bg-gray-200 transition"
-          >
-            Subscribe to Newsletter
-          </Button>
-        </form>
+          {sent ? (
+            <p role="status" className="flex items-center gap-3 rounded-3xl bg-paper p-5 font-semibold text-ink"><CheckCircle2 aria-hidden="true" className="text-moss" /> Cadastro registrado nesta tela. Obrigado.</p>
+          ) : (
+            <form onSubmit={submit} className="grid gap-3">
+              <label htmlFor="newsletter-email" className="font-semibold">Seu e-mail</label>
+              <div className="relative">
+                <Mail aria-hidden="true" className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink/45" />
+                <input id="newsletter-email" name="email" type="email" required autoComplete="email" placeholder="voce@exemplo.com" className="h-14 w-full rounded-full border border-transparent bg-paper py-3 pl-12 pr-4 text-ink placeholder:text-ink/45" />
+              </div>
+              <button type="submit" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-paper transition hover:bg-paper hover:text-ink">
+                Quero receber <ArrowRight aria-hidden="true" className="size-5" />
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

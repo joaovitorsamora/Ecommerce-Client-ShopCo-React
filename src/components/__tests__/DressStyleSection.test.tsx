@@ -1,13 +1,12 @@
 import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { DressStyleSection } from '../DressStyleSection';
 import { mockClothesStyles } from '../../../__mocks__/DressStyleMock';
 import '@testing-library/jest-dom';
-
 describe('Should render DressStyleSection component', () => {
   it('Should render title and Alt text', () => {
-    render(<DressStyleSection clothesStyles={mockClothesStyles} title="BROWSE BY dress STYLE" />);
-
-    expect(screen.getByText(/BROWSE BY dress STYLE/i)).toBeInTheDocument;
+    render(<MemoryRouter><DressStyleSection clothesStyles={mockClothesStyles} title="BROWSE BY dress STYLE" /></MemoryRouter>);
+    expect(screen.getByText(/BROWSE BY dress STYLE/i)).toBeInTheDocument();
     expect(screen.getAllByAltText(/Homem usando roupa casual/i)[0]).toHaveAttribute(
       'src',
       './assets/casual.png'

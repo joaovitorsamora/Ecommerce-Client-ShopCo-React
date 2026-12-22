@@ -1,43 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Shop.co is your destination for the latest fashion trends, quality products, and seamless online shopping experience."
-    />
+    <meta name="theme-color" content="#1c1915" />
+    <title>VESTE | E-commerce de moda em React e TypeScript</title>
+    <meta name="description" content="VESTE é um e-commerce de moda com catálogo, busca, filtros, categorias, detalhe de produto, perfil e carrinho em Redux. Projeto de portfólio em React, TypeScript, SWR e Tailwind CSS." />
+    <meta name="author" content="João Vitor Samora Lopes" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://shop-co-react.onrender.com/" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Shop.co</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="VESTE" />
+    <meta property="og:title" content="VESTE | E-commerce de moda em React e TypeScript" />
+    <meta property="og:description" content="Catálogo, busca, filtros, categorias, detalhe de produto e carrinho em uma experiência editorial feita para celular e desktop." />
+    <meta property="og:url" content="https://shop-co-react.onrender.com/" />
+    <meta property="og:image" content="https://shop-co-react.onrender.com/assets/banner-hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VESTE | E-commerce de moda em React e TypeScript" />
+    <meta name="twitter:description" content="Projeto de portfólio com React, TypeScript, Redux, SWR, Tailwind CSS e testes com React Testing Library." />
+    <meta name="twitter:image" content="https://shop-co-react.onrender.com/assets/banner-hero.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://github.com/joaovitorsamora#person",
+            "name": "João Vitor Samora Lopes",
+            "url": "https://github.com/joaovitorsamora",
+            "sameAs": [
+              "https://github.com/joaovitorsamora",
+              "https://www.linkedin.com/in/joao-vitor-samora",
+              "https://joaosamoraportfolio.netlify.app/"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://shop-co-react.onrender.com/#website",
+            "url": "https://shop-co-react.onrender.com/",
+            "name": "VESTE",
+            "inLanguage": "pt-BR",
+            "author": { "@id": "https://github.com/joaovitorsamora#person" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://shop-co-react.onrender.com/category/casual?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://shop-co-react.onrender.com/#app",
+            "url": "https://shop-co-react.onrender.com/",
+            "name": "VESTE",
+            "applicationCategory": "ShoppingApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "pt-BR",
+            "description": "E-commerce de moda com catálogo, busca, filtros, categorias, detalhe de produto, perfil e carrinho.",
+            "author": { "@id": "https://github.com/joaovitorsamora#person" },
+            "codeRepository": "https://github.com/joaovitorsamora/Ecommerce-Client-ShopCo-React"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <noscript>
+      <main>
+        <h1>VESTE</h1>
+        <p>Roupa com presença, sem esforço. Ative o JavaScript para navegar pelo catálogo, buscar peças, filtrar categorias e usar o carrinho.</p>
+      </main>
+    </noscript>
+    <div id="root">
+      <main>
+        <h1>VESTE</h1>
+        <p>Roupa com presença, sem esforço. Catálogo de moda com busca, filtros, categorias, detalhe de produto e carrinho.</p>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,39 +1,33 @@
+import { useState } from 'react';
+import { Outlet } from 'react-router-dom';
 import { Header } from './sections/Header';
-import { Menu, Search, ShoppingBag, User } from 'lucide-react';
 import { NewsLetterSection } from './NewsLetterSection';
 import { FooterSection } from './FooterSection';
-import { Outlet } from 'react-router-dom';
 import { ProfileForm } from './ProfileForm';
-import { useState } from 'react';
-export const DefaultPage = ({
-  children,
-  className,
-}: {
-  children?: React.ReactNode;
-  className?: string;
-}) => {
+export const DefaultPage = ({ children, className }: { children?: React.ReactNode; className?: string }) => {
   const [modal, setModal] = useState(false);
-
   return (
-    <div className="overflow-hidden">
+    <div className="min-h-screen overflow-x-clip bg-bone text-ink">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">
+        Pular para o conteúdo
+      </a>
       <Header
-        logoText="SHOP.CO"
-        renderIcon={() => <Menu />}
+        logoText="VESTE"
         menuLinks={[
-          { text: 'Shop', href: '#' },
-          { text: 'On Sale', href: '#onsale' },
-          { text: 'New Arrivals', href: '#newarrivals' },
+          { text: 'Casual', href: '/category/casual' },
+          { text: 'Formal', href: '/category/formal' },
+          { text: 'Festa', href: '/category/party' },
+          { text: 'Treino', href: '/category/gym' },
         ]}
-        placeholder="Search for products"
-        textPromo="Sign up and get 20% off to your first order."
-        textSignUp="Sign Up Now"
-        onChange={e => console.log(e.target.value)}
+        placeholder="Buscar camiseta, calça, vestido..."
+        textPromo="Primeira compra com 20% de desconto no carrinho demonstrativo"
+        textSignUp="Criar conta"
         handleOpenFormModal={() => setModal(true)}
       />
-      <div className={className}>
+      <main id="conteudo" className={className}>
         <Outlet />
         {children}
-      </div>
+      </main>
       {modal && <ProfileForm onClose={() => setModal(false)} />}
       <NewsLetterSection />
       <FooterSection />

@@ -1,16 +1,5 @@
 import React from 'react';
-
-type TypographyH2Props = React.HTMLAttributes<HTMLHeadingElement> & {
-  text?: string;
-};
-
-export const TypographyH2 = ({ text, ...props }: TypographyH2Props) => {
-  return (
-    <h2
-      className="scroll-m-20 border-b pb-2 text-3xl font-semibold font-poppins tracking-tight first:mt-0"
-      {...props}
-    >
-      {text}
-    </h2>
-  );
-};
+type TypographyH2Props = React.HTMLAttributes<HTMLHeadingElement> & { text?: string; children?: React.ReactNode };
+export const TypographyH2 = ({ text, children, className = '', ...props }: TypographyH2Props) => (
+  <h2 className={`font-display font-bold tracking-tight ${className}`} {...props}>{children ?? text}</h2>
+);

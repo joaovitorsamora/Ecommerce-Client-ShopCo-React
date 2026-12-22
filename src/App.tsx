@@ -1,88 +1,45 @@
+import { useNavigate } from 'react-router-dom';
 import { HeroSection } from './components/sections/HeroSection';
 import { ProductSection } from './containers/ProductSection';
 import { DressStyleSection } from './components/DressStyleSection';
 import { CarrouselTestimonial } from './components/CarrouselTestimonial';
 import { useFilteredProducts } from './hooks/useFilteredProducts';
 import { useFetchProducts } from './hooks/useFetchProducts';
-
 function App() {
+  const navigate = useNavigate();
   const { filteredProducts } = useFilteredProducts();
   const { products, testimonials } = useFetchProducts();
-
   return (
-    <div>
+    <>
       <HeroSection
-        titleText="FIND CLOTHES THAT MATCHES YOUR STYLE"
-        descriptionText="Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style."
+        titleText="Roupa com presença, sem esforço."
+        descriptionText="Uma vitrine de moda direta ao ponto: encontre a peça, confira o detalhe, escolha o tamanho e monte o carrinho em poucos toques."
         stats={[
-          { text: '200+', description: 'International Brands' },
-          { isDivider: true },
-          { text: '2,000+', description: 'High-Quality Products' },
-          { text: '30,000+', description: 'Happy Customers', fullWidth: true },
+          { text: '4', description: 'categorias para navegar' },
+          { text: 'Redux', description: 'carrinho e perfil globais' },
+          { text: 'SWR', description: 'catálogo com cache', fullWidth: true },
         ]}
         brands={[
-          { logo: './assets/versace-logo.png', alt: 'Logo da Versace' },
-          { logo: './assets/zara-logo.png', alt: 'Logo da Zara' },
-          { logo: './assets/gucci-logo.png', alt: 'Logo da Gucci' },
-          { logo: './assets/prada-logo.png', alt: 'Logo da Prada' },
-          { logo: './assets/calvin-klein-logo.png', alt: 'Logo da Calvin Klein' },
+          { logo: '', alt: 'Casual' },
+          { logo: '', alt: 'Formal' },
+          { logo: '', alt: 'Festa' },
+          { logo: '', alt: 'Treino' },
+          { logo: '', alt: 'Novidades' },
         ]}
       />
-      <ProductSection
-        id="newarrivals"
-        title="NEW ARRIVALS"
-        btnTitle="View All"
-        buttonOnClick={() => {}}
-        products={products}
-      />
-      <ProductSection
-        id="onsale"
-        title="TOP SELLING"
-        btnTitle="View All"
-        buttonOnClick={() => {}}
-        products={filteredProducts}
-      />
-
+      <ProductSection id="newarrivals" title="Chegaram agora" btnTitle="Ver a categoria casual" buttonOnClick={() => navigate('/category/casual')} products={products} />
+      <ProductSection id="onsale" title="Mais procurados" btnTitle="Ver peças formais" buttonOnClick={() => navigate('/category/formal')} products={filteredProducts} />
       <DressStyleSection
-        title="BROWSE BY dress STYLE"
+        title="Escolha pelo clima do dia"
         clothesStyles={[
-          {
-            image: './assets/casual.png',
-            alt: 'Homem usando roupa casual',
-            href: '/category/casual',
-            categoria: 'casual',
-            area: 'casual',
-          },
-          {
-            image: './assets/formal.png',
-            alt: 'Homem usando roupa formal',
-            href: '/category/formal',
-            categoria: 'formal',
-            area: 'formal',
-          },
-          {
-            image: './assets/party.png',
-            alt: 'Mulher usando roupa para festa',
-            href: '/category/party',
-            categoria: 'party',
-            area: 'party',
-          },
-          {
-            image: './assets/gym.png',
-            alt: 'Homem usando roupa para academia',
-            href: '/category/gym',
-            categoria: 'gym',
-            area: 'gym',
-          },
+          { image: './assets/casual.png', alt: 'Homem usando roupa casual', href: '/category/casual', categoria: 'casual', area: 'casual' },
+          { image: './assets/formal.png', alt: 'Homem usando roupa formal', href: '/category/formal', categoria: 'formal', area: 'formal' },
+          { image: './assets/party.png', alt: 'Mulher usando roupa para festa', href: '/category/party', categoria: 'party', area: 'party' },
+          { image: './assets/gym.png', alt: 'Homem usando roupa para academia', href: '/category/gym', categoria: 'gym', area: 'gym' },
         ]}
       />
-      <CarrouselTestimonial
-        testimonial={testimonials}
-        layout="carrousel"
-        text="OUR HAPPY CUSTOMERS"
-      />
-    </div>
+      <CarrouselTestimonial testimonial={testimonials} layout="carrousel" text="Quem vestiu, contou" />
+    </>
   );
 }
-
 export default App;

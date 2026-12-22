@@ -1,15 +1,16 @@
+import { Search } from 'lucide-react';
 interface HeaderSearchProps {
   onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onSubmit?: (event: React.FormEvent<HTMLFormElement>) => void;
   placeholder?: string;
+  value?: string;
+  autoFocus?: boolean;
+  id?: string;
 }
-
-export const HeaderSearch: React.FC<HeaderSearchProps> = ({ onChange, placeholder }) => {
-  return (
-    <input
-      type="text"
-      className="hidden sm:block md:pt-[12px] md:pr-[26px] md:pb-[12px] md:pl-[40px] md:my-[24px] md:mx-[40px] md:bg-search-icon-bg md:bg-no-repeat md:[background-position-x:12px] md:[background-position-y:50%] md:rounded-[62px] 2xl:w-full lg:w-[45%] md:w-full md:max-w-[400px] text-sm md:outline-none md:[background-size:14px] md:bg-[#F0F0F0]"
-      placeholder={placeholder}
-      onChange={onChange}
-    />
-  );
-};
+export const HeaderSearch: React.FC<HeaderSearchProps> = ({ onChange, onSubmit, placeholder, value, autoFocus, id = 'busca-produtos' }) => (
+  <form role="search" onSubmit={onSubmit} className="relative w-full">
+    <label htmlFor={id} className="sr-only">Buscar produtos</label>
+    <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink/50" />
+    <input id={id} name="q" type="search" value={value} autoFocus={autoFocus} placeholder={placeholder} onChange={onChange} className="h-12 w-full rounded-full border border-ink/15 bg-paper py-3 pl-12 pr-4 text-sm text-ink shadow-sm placeholder:text-ink/45" />
+  </form>
+);

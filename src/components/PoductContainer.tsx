@@ -1,33 +1,16 @@
 import { Suspense } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { SkeletonCard } from './SkeletonCard';
 import { CarrouselProduct } from './CarrouselProduct';
 import { ProductType } from '../types/ProductType';
-import { Button } from './ui/button';
-interface ProductContainerProps {
-  title: string;
-  btnTitle: string;
-  buttonOnClick: () => void;
-  products: ProductType[];
-}
-
-export const ProductConTainer: React.FC<ProductContainerProps> = ({
-  btnTitle,
-  buttonOnClick,
-  products,
-}) => {
-  return (
-    <>
-      <Suspense fallback={<SkeletonCard />}>
-        <CarrouselProduct products={products} />
-      </Suspense>
-      <Button
-        type="button"
-        variant="default"
-        onClick={buttonOnClick}
-        className="bg-transparent rounded-[62px] border border-[#777] py-4 px-[54px] my-6 mx-4 text-sm font-medium text-black md:mt-[36px] md:mr-auto md:mb-4 md:ml-auto md:max-w-[228px]"
-      >
-        {btnTitle}
-      </Button>
-    </>
-  );
-};
+interface ProductContainerProps { title: string; btnTitle: string; buttonOnClick: () => void; products: ProductType[]; }
+export const ProductConTainer: React.FC<ProductContainerProps> = ({ btnTitle, buttonOnClick, products }) => (
+  <>
+    <Suspense fallback={<SkeletonCard />}><CarrouselProduct products={products} /></Suspense>
+    <div className="mt-8 text-center">
+      <button type="button" onClick={buttonOnClick} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ink px-6 py-3 font-semibold transition hover:bg-ink hover:text-paper">
+        {btnTitle} <ArrowRight aria-hidden="true" className="size-5" />
+      </button>
+    </div>
+  </>
+);

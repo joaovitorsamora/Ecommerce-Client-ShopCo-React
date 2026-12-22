@@ -1,184 +1,46 @@
 import { Link } from 'react-router-dom';
-import { TypographyH2 } from './Typography/TypographyH2';
-import { TypographyH3 } from './Typography/TypographyH3';
-import { TypographyP } from './Typography/TypographyP';
-
-export const FooterSection = () => {
-  return (
-    <footer
-      className="
-        mx-4 mb-[77px] 
-        2xl:mx-[100px] 2xl:mb-0
-        2xl:grid 2xl:grid-cols-3 2xl:grid-areas-footer
-      "
-    >
-      <div
-        className="
-          mb-6 
-          2xl:pr-[113px] 2xl:mb-0
-          [grid-area:footer__logo]
-        "
-      >
-        <TypographyH2 className="text-[1.8rem] font-bold mb-[25px]" text="SHOP.CO" />
-        <TypographyP
-          className="mt-[14px] mb-5 text-[#777]"
-          text="We have clothes that suits your style and which you’re proud to wear. From women to men."
-        />
-        <ul className="flex gap-3">
-          <li>
-            <Link to="https://x.com">
-              <img src="/assets/twitter.png" alt="twitter" />
-            </Link>
-          </li>
-          <li>
-            <Link to="https://www.facebook.com/?locale=pt_BR">
-              <img src="/assets/facebook.png" alt="facebook" />
-            </Link>
-          </li>
-          <li>
-            <Link to="https://www.instagram.com">
-              <img src="/assets/instagram.png" alt="instagram" />
-            </Link>
-          </li>
-          <li>
-            <Link to="https://github.com">
-              <img src="/assets/github.png" alt="github" />
-            </Link>
-          </li>
+const columns = [
+  { title: 'Comprar', links: [['Casual', '/category/casual'], ['Formal', '/category/formal'], ['Festa', '/category/party'], ['Treino', '/category/gym']] },
+  { title: 'Sua conta', links: [['Carrinho', '/cart'], ['Novidades', '/#newarrivals'], ['Mais procurados', '/#onsale'], ['Página inicial', '/']] },
+  { title: 'Projeto', links: [['Código no GitHub', 'https://github.com/joaovitorsamora/Ecommerce-Client-ShopCo-React'], ['Portfólio', 'https://joaosamoraportfolio.netlify.app/'], ['LinkedIn', 'https://www.linkedin.com/in/joao-vitor-samora']] },
+];
+export const FooterSection = () => (
+  <footer className="border-t border-ink/10 bg-paper">
+    <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_2fr] lg:px-8">
+      <div>
+        <p className="flex items-baseline gap-1 text-4xl font-extrabold tracking-[-0.06em]">VESTE<span aria-hidden="true" className="size-2 rounded-full bg-clay" /></p>
+        <p className="mt-4 max-w-sm leading-7 text-ink/65">Roupa com presença, sem esforço. E-commerce demonstrativo com catálogo, busca, filtros, perfil e carrinho.</p>
+        <ul className="mt-6 flex gap-3" aria-label="Redes sociais">
+          <li><a href="https://x.com" target="_blank" rel="noreferrer" aria-label="Twitter" className="grid size-11 place-items-center rounded-full border border-ink/15 hover:bg-sand"><img src="/assets/twitter.png" alt="" className="size-5 object-contain" /></a></li>
+          <li><a href="https://www.facebook.com/?locale=pt_BR" target="_blank" rel="noreferrer" aria-label="Facebook" className="grid size-11 place-items-center rounded-full border border-ink/15 hover:bg-sand"><img src="/assets/facebook.png" alt="" className="size-5 object-contain" /></a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="grid size-11 place-items-center rounded-full border border-ink/15 hover:bg-sand"><img src="/assets/instagram.png" alt="" className="size-5 object-contain" /></a></li>
+          <li><a href="https://github.com/joaovitorsamora" target="_blank" rel="noreferrer" aria-label="GitHub" className="grid size-11 place-items-center rounded-full border border-ink/15 hover:bg-sand"><img src="/assets/github.png" alt="" className="size-5 object-contain" /></a></li>
         </ul>
       </div>
-      <section
-        className="
-          flex gap-[54px] mb-[22px]
-          2xl:gap-[113px] 2xl:mb-0
-          [grid-area:footer__links1]
-        "
-      >
-        <div>
-          <TypographyH3 className="mb-4 text-sm font-bold text-black" text="COMPANY" />
-          <ul>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                About Us
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Services
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Policy
-              </Link>
-            </li>
-            <li>
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Terms & Conditions
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <TypographyH3 className="mb-4 text-sm font-bold text-black" text="F.A.Q" />
-          <ul>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Account
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Manage Deliveries
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Orders
-              </Link>
-            </li>
-            <li>
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Payment
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <section
-        className="
-          flex gap-[54px] mb-[22px]
-          2xl:gap-[113px] 2xl:mb-0
-          [grid-area:footer__links2]
-        "
-      >
-        <div>
-          <TypographyH3 className="mb-4 text-sm font-bold text-black" text="HELP" />
-          <ul>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Customer Support
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Delivery Details
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Terms & Conditions
-              </Link>
-            </li>
-            <li>
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Privacy Policy
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <TypographyH3 className="mb-4 text-sm font-bold text-black" text="RESOURCES" />
-          <ul>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Free eBook
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Development Tutorial
-              </Link>
-            </li>
-            <li className="mb-4 last:mb-0">
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                How to - Blog
-              </Link>
-            </li>
-            <li>
-              <Link to="#" className="text-sm text-[#777] no-underline">
-                Youtube Playlist
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </section>
-      <div
-        className="
-          mt-[50px] mb-5 text-center
-          2xl:flex 2xl:justify-between 2xl:items-center 2xl:mt-0 2xl:mb-0
-          [grid-column:1/-1]
-        "
-      >
-        <TypographyP className="text-sm text-[#777]" text="© 2025, All rights reserved" />
-        <div className="flex gap-3 justify-center 2xl:justify-end items-center mt-4 2xl:mt-0">
-          <img src="/assets/visa-icon.png" alt="visa" />
-          <img src="/assets/mastercard-icon.png" alt="mastercard" />
-          <img src="/assets/paypal-icon.png" alt="paypal" />
-          <img src="/assets/applepay-icon.png" alt="apple pay" />
-          <img src="/assets/googlepay-icon.png" alt="google pay" />
-        </div>
+      <nav aria-label="Links do rodapé" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        {columns.map(column => (
+          <section key={column.title}>
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink/55">{column.title}</h2>
+            <ul className="mt-4 grid gap-3">
+              {column.links.map(([label, href]) => (
+                <li key={label}>{href.startsWith('http') ? <a href={href} target="_blank" rel="noreferrer" className="font-medium text-ink/75 hover:text-clay">{label}</a> : <Link to={href} className="font-medium text-ink/75 hover:text-clay">{label}</Link>}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+    </div>
+    <div className="border-t border-ink/10">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-sm text-ink/60 sm:px-6 lg:px-8">
+        <p>© 2026 VESTE. Projeto demonstrativo, sem venda real.</p>
+        <ul className="flex flex-wrap items-center gap-3" aria-label="Formas de pagamento ilustrativas">
+          <li><img src="/assets/visa-icon.png" alt="Visa" className="h-6 object-contain" /></li>
+          <li><img src="/assets/mastercard-icon.png" alt="Mastercard" className="h-6 object-contain" /></li>
+          <li><img src="/assets/paypal-icon.png" alt="PayPal" className="h-6 object-contain" /></li>
+          <li><img src="/assets/applepay-icon.png" alt="Apple Pay" className="h-6 object-contain" /></li>
+          <li><img src="/assets/googlepay-icon.png" alt="Google Pay" className="h-6 object-contain" /></li>
+        </ul>
       </div>
-    </footer>
-  );
-};
+    </div>
+  </footer>
+);

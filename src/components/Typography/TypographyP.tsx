@@ -1,13 +1,5 @@
 import React from 'react';
-
-type TypographyPProps = React.HTMLAttributes<HTMLHeadingElement> & {
-  text?: string;
-};
-
-export const TypographyP = ({ text, ...props }: TypographyPProps) => {
-  return (
-    <p className="leading-7 font-poppins [&:not(:first-child)]:mt-6" {...props}>
-      {text}
-    </p>
-  );
-};
+type TypographyPProps = React.HTMLAttributes<HTMLParagraphElement> & { text?: string; children?: React.ReactNode };
+export const TypographyP = ({ text, children, className = '', ...props }: TypographyPProps) => (
+  <p className={`font-sans leading-7 ${className}`} {...props}>{children ?? text}</p>
+);
