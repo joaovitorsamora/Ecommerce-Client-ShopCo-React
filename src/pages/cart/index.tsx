@@ -51,21 +51,28 @@ export const CartPage = () => {
             <h3 id="resumo-pedido" className="font-display text-4xl font-bold">Resumo</h3>
             <dl className="mt-7 grid gap-4">
               <div className="flex justify-between gap-4"><dt className="text-ink/60">Subtotal</dt><dd className="font-bold">{money.format(total)}</dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-ink/60">Desconto demonstrativo</dt><dd className="font-bold text-white underline underline-offset-4">-{money.format(discount)}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-ink/60">Desconto demonstrativo</dt><dd className="font-bold text-green-800">-{money.format(discount)}</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-ink/60">Frete demonstrativo</dt><dd className="font-bold">{money.format(deliveryFee)}</dd></div>
               <div className="flex justify-between gap-4 border-t border-ink/15 pt-5 text-xl"><dt>Total</dt><dd className="font-extrabold">{money.format(cartTotal)}</dd></div>
             </dl>
             <form onSubmit={applyPromo} className="mt-7">
               <label htmlFor="cupom" className="font-semibold">Cupom</label>
               <div className="mt-2 flex gap-2">
-                <input id="cupom" name="cupom" placeholder="Digite o cupom" className="min-w-0 flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-3 text-paper placeholder:text-paper/45" />
-                <button type="submit" className="rounded-full bg-paper px-5 py-3 font-bold text-ink">Aplicar</button>
+                <input id="cupom" name="cupom" placeholder="Digite o cupom" className="min-h-12 min-w-0 flex-1 rounded-full border border-ink/20 bg-white px-4 py-3 text-ink placeholder:text-ink/45" />
+                <button type="submit" className="min-h-12 rounded-full bg-ink px-5 py-3 font-bold text-white">Aplicar</button>
               </div>
             </form>
-            <button type="button" disabled={!items.length} onClick={() => setMessage('Checkout demonstrativo: nenhum pagamento real é processado nesta versão.')} className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-white transition hover:bg-ink/80 disabled:cursor-not-allowed disabled:opacity-45">
-              <LockKeyhole aria-hidden="true" className="size-5" /> Ir para o checkout
-            </button>
-            {message && <p role="status" className="mt-4 rounded bg-white/10 px-4 py-3 text-sm leading-6">{message}</p>}
+            {items.length ? (
+              <Link to="/checkout" className="mt-5 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-white transition hover:bg-ink/80">
+                <LockKeyhole aria-hidden="true" className="size-5" /> Ir para o checkout
+              </Link>
+            ) : (
+              <button type="button" disabled className="mt-5 inline-flex min-h-14 w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold uppercase tracking-[0.08em] text-white opacity-45">
+                <LockKeyhole aria-hidden="true" className="size-5" /> Ir para o checkout
+              </button>
+            )}
+            <p className="mt-3 text-center text-sm leading-6 text-ink/60">Para finalizar, é preciso ter conta e estar logado.</p>
+            {message && <p role="status" className="mt-4 rounded bg-white px-4 py-3 text-sm leading-6">{message}</p>}
           </aside>
         </div>
       </section>

@@ -8,7 +8,7 @@ import { store } from './app/store';
 import { Provider } from 'react-redux';
 import { CategoryPage } from './pages/category';
 import { CartPage } from './pages/cart';
-
+import { CheckoutPage } from './pages/checkout';
 const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 root.render(
   <Provider store={store}>
@@ -24,6 +24,7 @@ root.render(
         <Route path="product-details/:id" element={<ProductDetailsPage />} />
         <Route path="category/:category" element={<CategoryPage />} />
         <Route path="cart" element={<CartPage />} />
+        <Route path="checkout" element={<CheckoutPage />} />
       </Routes>
     </BrowserRouter>
   </Provider>

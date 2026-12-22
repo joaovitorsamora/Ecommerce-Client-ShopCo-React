@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { Card } from '../ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../ui/carousel';
 import { SkeletonCard } from '../SkeletonCard';
 import { TestimonialsCard } from '../shared/TestimonialsCard';
@@ -14,20 +15,22 @@ export const CarrouselTestimonial: React.FC<CarrouselTestimonialProps> = ({ test
         </div>
       )}
       {layout === 'grid' ? (
-        <div className="grid gap-6 sm:gap-8 lg:grid-cols-2 2xl:grid-cols-3">
-          {testimonial?.map(item => <article key={item.id} className="rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ink/10 sm:p-9"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></article>)}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          {testimonial?.map(item => (
+            <Card key={item.id} className="h-full w-full rounded-xl border border-line bg-white p-6 text-ink shadow-md"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></Card>
+          ))}
         </div>
       ) : (
-        <Carousel opts={{ align: 'start', loop: testimonial.length > 3 }} className="w-full" aria-label="Carrossel de depoimentos">
-          <CarouselContent className="-ml-6 sm:-ml-8">
+        <Carousel opts={{ align: 'start', loop: true }} className="w-full" aria-label="Carrossel de depoimentos">
+          <CarouselContent>
             {testimonial?.map(item => (
-              <CarouselItem key={item.id} className="basis-[92%] pl-6 min-[480px]:basis-[72%] sm:pl-8 md:basis-[54%] lg:basis-[42%] xl:basis-[34%] 2xl:basis-[29%]">
-                <article className="h-full min-h-80 rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ink/10 sm:p-9"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></article>
+              <CarouselItem key={item.id} className="basis-full p-4 mobile:basis-full xs:basis-full sm:basis-4/5 md:basis-1/2 lg:basis-1/3">
+                <Card className="flex h-auto min-w-[min(318px,82vw)] w-full flex-col justify-between rounded-xl border border-line bg-white p-6 text-ink shadow-md"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></Card>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious aria-label="Depoimentos anteriores" className="left-1 size-11 border-ink/20 bg-white text-ink hover:bg-ink hover:text-white" />
-          <CarouselNext aria-label="Próximos depoimentos" className="right-1 size-11 border-ink/20 bg-white text-ink hover:bg-ink hover:text-white" />
+          <CarouselPrevious aria-label="Depoimentos anteriores" className="left-2 bg-black text-white hover:bg-ink hover:text-white" />
+          <CarouselNext aria-label="Próximos depoimentos" className="right-2 bg-black text-white hover:bg-ink hover:text-white" />
         </Carousel>
       )}
     </div>

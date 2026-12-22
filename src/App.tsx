@@ -27,10 +27,10 @@ function App() {
       <DressStyleSection
         title="Compre por categoria"
         clothesStyles={[
-          { image: '/assets/category-casual.jpg', alt: 'Sete modelos com looks casuais atuais', href: '/category/casual', categoria: 'casual', area: 'casual' },
-          { image: '/assets/category-formal.jpg', alt: 'Sete modelos com looks formais atuais', href: '/category/formal', categoria: 'formal', area: 'formal' },
-          { image: '/assets/category-party.jpg', alt: 'Sete modelos com looks de festa atuais', href: '/category/party', categoria: 'party', area: 'party' },
-          { image: '/assets/category-gym.jpg', alt: 'Sete modelos com looks de treino atuais', href: '/category/gym', categoria: 'gym', area: 'gym' },
+          { image: '/assets/category-casual.jpg', alt: 'Uma modelo com look casual atual', href: '/category/casual', categoria: 'casual', area: 'casual' },
+          { image: '/assets/category-formal.jpg', alt: 'Uma modelo com look formal atual', href: '/category/formal', categoria: 'formal', area: 'formal' },
+          { image: '/assets/category-party.jpg', alt: 'Uma modelo com look de festa atual', href: '/category/party', categoria: 'party', area: 'party' },
+          { image: '/assets/category-gym.jpg', alt: 'Uma modelo com look de treino atual', href: '/category/gym', categoria: 'gym', area: 'gym' },
         ]}
       />
       <CarrouselTestimonial testimonial={testimonials} layout="carrousel" text="Quem veste VESTE" />

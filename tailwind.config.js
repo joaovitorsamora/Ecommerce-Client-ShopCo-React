@@ -24,6 +24,7 @@ module.exports = {
         display: ['"Barlow Condensed"', 'Arial Narrow', 'sans-serif'],
         mono: ['Manrope', 'Arial', 'sans-serif'],
         poppins: ['Manrope', 'Arial', 'sans-serif'],
+        quote: ['Fraunces', 'Georgia', 'serif'],
       },
       boxShadow: {
         editorial: '0 24px 60px rgba(17, 17, 17, 0.14)',

@@ -17,5 +17,6 @@ describe('ProductCard', () => {
     expect(screen.getByText('20%', { exact: false })).toBeInTheDocument();
     expect(screen.getByText('10/5')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /Avaliação: 10 de 5 estrelas/i })).toBeInTheDocument();
+    expect(screen.getByAltText('Stars review')).toHaveAttribute('src', '/assets/stars-5.svg');
   });
 });

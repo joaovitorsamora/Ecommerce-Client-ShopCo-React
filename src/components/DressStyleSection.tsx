@@ -1,26 +1,24 @@
-import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 interface DressStyleSectionProps {
   title: string;
   clothesStyles: Array<{ image: string; categoria: string; alt: string; href: string; area: 'casual' | 'formal' | 'party' | 'gym' }>;
 }
 const labels = { casual: 'Casual', formal: 'Formal', party: 'Festa', gym: 'Treino' };
+const gridAreaClasses = {
+  casual: 'md:col-span-1 md:row-span-1',
+  formal: 'md:col-span-2 md:row-span-1',
+  party: 'md:col-span-2 md:row-span-1',
+  gym: 'md:col-span-1 md:row-span-1',
+};
 export const DressStyleSection: React.FC<DressStyleSectionProps> = ({ clothesStyles, title }) => (
-  <section className="shell py-4 sm:py-8">
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
-      <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-none text-ink">{title}</h2>
-      <p className="text-sm font-medium text-ink/55">Quatro categorias, direto ao ponto.</p>
-    </div>
-    <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-7 lg:grid-cols-4">
+  <section className="mx-4 my-[54px] rounded-[20px] bg-bone lg:mx-[100px] lg:mb-[80px]">
+    <h2 className="px-4 pb-[20px] pt-[40px] text-center font-display text-[2rem] font-bold uppercase leading-none text-ink sm:px-[56px]">{title}</h2>
+    <div className="mx-4 flex flex-col gap-4 pb-8 md:mx-0 md:grid md:grid-cols-3 md:grid-rows-2 md:gap-4 md:px-[64px] md:pb-[76px]">
       {clothesStyles.map((style, index) => (
-        <figure key={`${style.area}-${index}`} className="group relative overflow-hidden rounded-[1.75rem] bg-bone shadow-soft ring-1 ring-ink/10">
-          <Link to={style.href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-inset" aria-label={`Ver categoria ${labels[style.area]}`}>
-            <img src={style.image} alt={style.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:aspect-[3/4]" />
-            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 sm:p-5">
-              <span className="font-display text-2xl font-bold uppercase leading-none text-white sm:text-3xl">{labels[style.area]}</span>
-              <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-ink transition group-hover:bg-ink group-hover:text-white"><ArrowUpRight className="size-5" /></span>
-            </figcaption>
+        <figure key={`${style.area}-${index}`} className={`group relative overflow-hidden rounded-[20px] bg-white ${gridAreaClasses[style.area]}`}>
+          <Link to={style.href} className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-inset" aria-label={`Ver categoria ${labels[style.area]}`}>
+            <img src={style.image} alt={style.alt} loading="lazy" className="aspect-[4/5] w-full rounded-[20px] object-cover object-top transition duration-500 group-hover:scale-[1.03] md:aspect-auto md:h-full md:min-h-[320px]" />
+            <figcaption className="absolute left-0.5 top-2 rounded px-3 py-1 font-display text-[1.35rem] font-bold uppercase leading-none text-ink">{labels[style.area]}</figcaption>
           </Link>
         </figure>
       ))}
