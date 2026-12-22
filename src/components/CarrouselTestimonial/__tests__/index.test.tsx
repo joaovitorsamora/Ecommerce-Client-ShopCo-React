@@ -6,8 +6,8 @@ import '@testing-library/jest-dom';
 jest.mock('../../ui/carousel', () => ({
   __esModule: true,
   Carousel: ({ children }: any) => <div data-testid="mock-carousel">{children}</div>,
-  CarouselContent: ({ children }: any) => <div>{children}</div>,
-  CarouselItem: ({ children }: any) => <div key={1}>{children}</div>,
+  CarouselContent: ({ children, className }: any) => <div className={className}>{children}</div>,
+  CarouselItem: ({ children, className }: any) => <div key={1} className={className}>{children}</div>,
   CarouselNext: () => <div>Next</div>,
   CarouselPrevious: () => <div>Prev</div>,
 }));
@@ -31,5 +31,8 @@ describe('Should render CarrouselTestimonial component', () => {
     mockTestimonialsCardFromCarrousel.forEach(testimonial => {
       expect(screen.getByText(testimonial.name)).toBeInTheDocument();
     });
+    const cards = screen.getAllByTestId('testimonial-card');
+    expect(cards).toHaveLength(mockTestimonialsCardFromCarrousel.length);
+    cards.forEach(card => expect(card).toHaveClass('h-full', 'min-h-60'));
   });
 });
