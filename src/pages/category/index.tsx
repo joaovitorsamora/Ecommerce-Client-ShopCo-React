@@ -53,7 +53,7 @@ export const CategoryPage = () => {
             </button>
           </div>
           {currentItems.length ? (
-            <div className="grid grid-cols-2 gap-x-3 gap-y-8 min-[480px]:gap-x-4 lg:grid-cols-3 2xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 sm:gap-8 xl:grid-cols-3 2xl:grid-cols-4">
               {currentItems.map(product => <ProductCard key={product.id} product={product} />)}
             </div>
           ) : (

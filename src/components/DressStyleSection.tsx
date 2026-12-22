@@ -11,12 +11,11 @@ export const DressStyleSection: React.FC<DressStyleSectionProps> = ({ clothesSty
       <h2 className="font-display text-[clamp(2.2rem,5vw,3.8rem)] font-bold leading-none text-ink">{title}</h2>
       <p className="text-sm font-medium text-ink/55">Quatro categorias, direto ao ponto.</p>
     </div>
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-5 min-[520px]:grid-cols-2 sm:gap-7 lg:grid-cols-4">
       {clothesStyles.map((style, index) => (
-        <figure key={`${style.area}-${index}`} className="group relative overflow-hidden bg-bone">
+        <figure key={`${style.area}-${index}`} className="group relative overflow-hidden rounded-[1.75rem] bg-bone shadow-soft ring-1 ring-ink/10">
           <Link to={style.href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-inset" aria-label={`Ver categoria ${labels[style.area]}`}>
-            <img src={style.image.replace('-desktop.png', '.png')} alt={style.alt} loading="lazy" className="aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.03] md:hidden" />
-            <img src={style.image.includes('-desktop.png') ? style.image : style.image.replace('.png', '-desktop.png')} alt={style.alt} loading="lazy" className="hidden aspect-[3/4] w-full object-cover transition duration-500 group-hover:scale-[1.03] md:block" />
+            <img src={style.image} alt={style.alt} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:aspect-[3/4]" />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-4 sm:p-5">
               <span className="font-display text-2xl font-bold uppercase leading-none text-white sm:text-3xl">{labels[style.area]}</span>

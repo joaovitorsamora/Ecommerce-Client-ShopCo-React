@@ -40,7 +40,7 @@ export const ProductDetailsPage = () => {
       </DefaultPage>
     );
   }
-  const imageURL = url ? `${url}/${idNumber}/image` : product.image;
+  const imageURL = product.image;
   const starsReviewImage = url ? `${url}/${idNumber}/starsReviewImage` : product.starsReviewImage;
   const handleAddToCart = () => dispatch(adicionarProduto({ id: product.id, name: product.title, price: product.price, quantity, image: imageURL }));
   return (
@@ -55,7 +55,7 @@ export const ProductDetailsPage = () => {
           <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink/50">Continue olhando</p>
           <h2 className="mt-2 font-display text-4xl font-bold tracking-tight sm:text-5xl">Você também pode gostar</h2>
         </div>
-        {compact ? <CarrouselProduct products={related} layout="carrousel" /> : <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{related.map(item => <ProductCard key={item.id} product={item} />)}</div>}
+        {compact ? <CarrouselProduct products={related} layout="carrousel" /> : <div className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 2xl:grid-cols-4">{related.map(item => <ProductCard key={item.id} product={item} />)}</div>}
       </section>
     </DefaultPage>
   );

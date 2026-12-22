@@ -26,8 +26,8 @@ module.exports = {
         poppins: ['Manrope', 'Arial', 'sans-serif'],
       },
       boxShadow: {
-        editorial: 'none',
-        soft: '0 1px 0 rgba(17, 17, 17, 0.08)',
+        editorial: '0 24px 60px rgba(17, 17, 17, 0.14)',
+        soft: '0 16px 42px rgba(17, 17, 17, 0.09)',
       },
       keyframes: {
         'slide-up': {

@@ -14,15 +14,15 @@ export const CarrouselTestimonial: React.FC<CarrouselTestimonialProps> = ({ test
         </div>
       )}
       {layout === 'grid' ? (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {testimonial?.map(item => <article key={item.id} className="bg-white p-6 ring-1 ring-ink/10"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></article>)}
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-2 2xl:grid-cols-3">
+          {testimonial?.map(item => <article key={item.id} className="rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ink/10 sm:p-9"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></article>)}
         </div>
       ) : (
         <Carousel opts={{ align: 'start', loop: testimonial.length > 3 }} className="w-full" aria-label="Carrossel de depoimentos">
-          <CarouselContent className="-ml-4">
+          <CarouselContent className="-ml-6 sm:-ml-8">
             {testimonial?.map(item => (
-              <CarouselItem key={item.id} className="basis-[88%] pl-4 min-[480px]:basis-[62%] md:basis-[46%] lg:basis-[32%] xl:basis-[25%]">
-                <article className="h-full min-h-64 bg-white p-6 ring-1 ring-ink/10"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></article>
+              <CarouselItem key={item.id} className="basis-[92%] pl-6 min-[480px]:basis-[72%] sm:pl-8 md:basis-[54%] lg:basis-[42%] xl:basis-[34%] 2xl:basis-[29%]">
+                <article className="h-full min-h-80 rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ink/10 sm:p-9"><Suspense fallback={<SkeletonCard />}><TestimonialsCard card={item} /></Suspense></article>
               </CarouselItem>
             ))}
           </CarouselContent>

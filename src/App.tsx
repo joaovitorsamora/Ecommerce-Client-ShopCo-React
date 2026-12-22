@@ -14,11 +14,6 @@ function App() {
       <HeroSection
         titleText="Vista o seu ritmo."
         descriptionText="Casual, formal, festa e treino em uma vitrine limpa e direta. Encontre a peça, escolha o tamanho e monte o carrinho em poucos toques."
-        stats={[
-          { text: '4', description: 'categorias para navegar' },
-          { text: 'Redux', description: 'carrinho e perfil globais' },
-          { text: 'SWR', description: 'catálogo com cache', fullWidth: true },
-        ]}
         brands={[
           { logo: '', alt: 'Casual' },
           { logo: '', alt: 'Formal' },
@@ -32,10 +27,10 @@ function App() {
       <DressStyleSection
         title="Compre por categoria"
         clothesStyles={[
-          { image: './assets/casual.png', alt: 'Homem usando roupa casual', href: '/category/casual', categoria: 'casual', area: 'casual' },
-          { image: './assets/formal.png', alt: 'Homem usando roupa formal', href: '/category/formal', categoria: 'formal', area: 'formal' },
-          { image: './assets/party.png', alt: 'Mulher usando roupa para festa', href: '/category/party', categoria: 'party', area: 'party' },
-          { image: './assets/gym.png', alt: 'Homem usando roupa para academia', href: '/category/gym', categoria: 'gym', area: 'gym' },
+          { image: '/assets/category-casual.jpg', alt: 'Sete modelos com looks casuais atuais', href: '/category/casual', categoria: 'casual', area: 'casual' },
+          { image: '/assets/category-formal.jpg', alt: 'Sete modelos com looks formais atuais', href: '/category/formal', categoria: 'formal', area: 'formal' },
+          { image: '/assets/category-party.jpg', alt: 'Sete modelos com looks de festa atuais', href: '/category/party', categoria: 'party', area: 'party' },
+          { image: '/assets/category-gym.jpg', alt: 'Sete modelos com looks de treino atuais', href: '/category/gym', categoria: 'gym', area: 'gym' },
         ]}
       />
       <CarrouselTestimonial testimonial={testimonials} layout="carrousel" text="Quem veste VESTE" />
